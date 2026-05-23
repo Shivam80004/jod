@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:grainspan.com)",
+      "WebFetch(domain:mittalcornezza.com)",
+      "WebFetch(domain:www.dexterousproducts.com)",
+      "WebFetch(domain:www.indiamart.com)"
+    ]
+  }
+}
