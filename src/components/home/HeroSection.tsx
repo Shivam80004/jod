@@ -66,8 +66,8 @@ export function HeroSection() {
       <div className="max-w-7xl mx-auto px-4 md:px-6 relative z-10 w-full">
         <div className="max-w-2xl">
 
-          <h1 className="font-display text-3xl md:text-4xl lg:text-6xl font-normal text-cream-matte md:mb-6 mb-3">
-            <SplitText>Your Verified Partner for<span className='font-semibold'> Premium Corn Products </span>exporter</SplitText>
+          <h1 className="font-display text-3xl tracking-wide md:text-4xl lg:text-6xl font-normal text-cream-matte md:mb-6 mb-3">
+            <SplitText>Your Verified Partner for<span className='font-semibold'> Agri Products </span>exporter</SplitText>
           </h1>
 
           <div ref={subtitleRef} className="md:mb-10 mb-6">

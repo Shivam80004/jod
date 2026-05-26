@@ -20,7 +20,7 @@ const reasons = [
   {
     icon: Zap,
     title: 'Export Expertise',
-    description: '12+ years of proven excellence in global trade. Deep expertise in import/export regulations, documentation, and logistics optimization.',
+    description: 'Deep expertise in import/export regulations, documentation, and logistics optimization.',
   },
 ]
 

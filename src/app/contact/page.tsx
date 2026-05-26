@@ -112,7 +112,7 @@ export default function ContactPage() {
                     <h3 className="font-semibold text-ebony mb-1">Office Address</h3>
                     <p className="text-ebony text-sm">
                       JOD Overseas<br />
-                      Indore, India 400001
+                      Dhamnod, India 400001
                     </p>
                   </div>
                 </div>

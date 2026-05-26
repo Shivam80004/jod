@@ -11,7 +11,7 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <Link href={`/products/${product.slug}`} className="group block h-full">
       <div className="bg-white/80 backdrop-blur-md rounded-2xl overflow-hidden border border-gold-liquid/10 hover:border-gold-liquid/30 shadow-[0_8px_30px_rgb(0,0,0,0.02)] group-hover:shadow-[0_20px_50px_rgba(202,155,0,0.12)] transition-all duration-500 h-full flex flex-col relative">
-        
+
         {/* Decorative grain cover for modern vintage feel */}
         <div className="absolute inset-0 bg-[radial-gradient(#111111_1px,transparent_1px)] [background-size:16px_16px] opacity-[0.02] pointer-events-none rounded-2xl" />
 
@@ -24,7 +24,7 @@ export function ProductCard({ product }: ProductCardProps) {
             className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
             sizes="(max-w-768px) 100vw, 380px"
           />
-          
+
           {/* Shadow overlay at bottom of image */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
 
@@ -50,13 +50,13 @@ export function ProductCard({ product }: ProductCardProps) {
           <h3 className="font-display text-xl md:text-2xl font-bold text-ebony mb-2 group-hover:text-gold-liquid transition-colors duration-300">
             {product.name}
           </h3>
-          
+
           <p className="text-sm text-ebony/70 leading-relaxed mb-6 flex-1">
             {product.tagline}
           </p>
 
           {/* Spec badges grid - highly modern and informative */}
-          <div className="mb-6 pt-5 border-t border-gold-liquid/10 grid grid-cols-2 gap-3">
+          {/* <div className="mb-6 pt-5 border-t border-gold-liquid/10 grid grid-cols-2 gap-3">
             {product.specifications.slice(0, 2).map((spec, idx) => (
               <div key={idx} className="bg-cream-matte/60 rounded-xl p-2.5 border border-gold-liquid/5 hover:border-gold-liquid/10 transition-colors">
                 <p className="text-[10px] text-silver-muted font-bold uppercase tracking-widest">
@@ -67,7 +67,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 </p>
               </div>
             ))}
-          </div>
+          </div> */}
 
           {/* Card Footer Interaction */}
           <div className="pt-4 border-t border-gold-liquid/10 flex items-center justify-between">

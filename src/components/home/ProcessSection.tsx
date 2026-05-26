@@ -8,7 +8,7 @@ import { Play } from 'lucide-react'
 export function ProcessSection() {
   const containerRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
-  const overlayRef = useRef<HTMLDivElement>(null)
+  // const overlayRef = useRef<HTMLDivElement>(null)
   const [isPlaying, setIsPlaying] = useState(true)
 
   useEffect(() => {
@@ -97,31 +97,27 @@ export function ProcessSection() {
                 <div className="relative w-full aspect-video bg-black">
                   {/* Video */}
                   <video
-                    ref={videoRef}
                     className="w-full h-full object-cover scale-125"
                     poster="/images/process-poster.jpg"
                     autoPlay
                     loop
                     muted
-                    onPlay={() => setIsPlaying(true)}
-                    onPause={() => setIsPlaying(false)}
                   >
                     <source src="/videos/process.webm" type="video/webm" />
                     Your browser does not support the video tag.
                   </video>
 
                   {/* Play overlay - visible when not playing */}
-                  {!isPlaying && (
+                  {/* {!isPlaying && (
                     <div
                       ref={overlayRef}
                       className="absolute inset-0 bg-black/40 flex items-center justify-center cursor-pointer hover:bg-black/50 transition-colors duration-300"
-                      onClick={togglePlay}
                     >
                       <div className="w-20 h-20 rounded-full bg-gold-liquid/90 flex items-center justify-center hover:bg-gold-liquid transition-all duration-300 transform hover:scale-110">
                         <Play className="w-10 h-10 text-cream-matte fill-cream-matte ml-1" />
                       </div>
                     </div>
-                  )}
+                  )} */}
 
                 </div>
               </div>

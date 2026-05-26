@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Mail, Phone, MapPin } from 'lucide-react'
+import { Mail, Phone, MapPin, PhoneCall } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 import { certifications } from '@/lib/data/company'
 import Image from 'next/image'
@@ -9,6 +9,15 @@ export function Footer() {
 
   return (
     <footer className="bg-emerald-dark text-cream-matte">
+      {/* Phone Call FAB */}
+      <a
+        href="tel:+919630083862"
+        className="fixed bottom-22 right-6 w-14 h-14 bg-white text-blue-900 hover:bg-amber-warm rounded-full flex items-center justify-center shadow-lg transition-all z-40"
+        aria-label="Call us"
+      >
+        <PhoneCall className="w-6 h-6" />
+      </a>
+
       {/* WhatsApp FAB */}
       <a
         href="https://wa.me/9630083862"
@@ -22,7 +31,7 @@ export function Footer() {
 
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16">
         {/* Main Content Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-12">
           {/* Brand Section */}
           <div>
             {/* Logo */}
@@ -62,12 +71,12 @@ export function Footer() {
           </div>
 
           {/* Contact Information */}
-          <div>
+          {/* <div>
             <h3 className="font-display text-lg font-semibold mb-4 text-cream-matte">Get In Touch</h3>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 mt-1 flex-shrink-0 text-gold-liquid" />
-                <span className="text-cream-matte/80">Indore, India</span>
+                <span className="text-cream-matte/80">Dhamnod, India</span>
               </li>
               <li className="flex items-start gap-3">
                 <Phone className="w-4 h-4 mt-1 flex-shrink-0 text-gold-liquid" />
@@ -82,6 +91,55 @@ export function Footer() {
                 </a>
               </li>
             </ul>
+          </div> */}
+
+          {/* Corporate Office */}
+          <div>
+            <h3 className="font-display text-lg font-semibold mb-4 text-cream-matte flex items-center gap-2">
+              <MapPin className="w-5 h-5 text-gold-liquid" />
+              Factory Address
+            </h3>
+            <div className="space-y-3 text-sm">
+              <p className="text-cream-matte/80 leading-relaxed">
+                Eklara Khurd, Madhya Pradesh 454552
+              </p>
+              <div className="flex items-start gap-3">
+                <Phone className="w-4 h-4 mt-1 flex-shrink-0 text-gold-liquid" />
+                <a href="tel:+919876543210" className="text-cream-matte/80 hover:text-gold-liquid transition-colors">
+                  +91 9630083862
+                </a>
+              </div>
+              <div className="flex items-start gap-3">
+                <Mail className="w-4 h-4 mt-1 flex-shrink-0 text-gold-liquid" />
+                <a href="mailto:info@jodoverseas.com" className="text-cream-matte/80 hover:text-gold-liquid transition-colors break-all">
+                  info@jodoverseas.com
+                </a>
+              </div>
+            </div>
+          </div>
+          {/* Corporate Office */}
+          <div>
+            <h3 className="font-display text-lg font-semibold mb-4 text-cream-matte flex items-center gap-2">
+              <MapPin className="w-5 h-5 text-gold-liquid" />
+              Corporate Office
+            </h3>
+            <div className="space-y-3 text-sm">
+              <p className="text-cream-matte/80 leading-relaxed">
+                Pagara, fata, Dharampuri, Madhya Pradesh 454449
+              </p>
+              <div className="flex items-start gap-3">
+                <Phone className="w-4 h-4 mt-1 flex-shrink-0 text-gold-liquid" />
+                <a href="tel:+917000149641" className="text-cream-matte/80 hover:text-gold-liquid transition-colors">
+                  +91 7000149641
+                </a>
+              </div>
+              <div className="flex items-start gap-3">
+                <Mail className="w-4 h-4 mt-1 flex-shrink-0 text-gold-liquid" />
+                <a href="mailto:info@jodoverseas.com" className="text-cream-matte/80 hover:text-gold-liquid transition-colors break-all">
+                  info@jodoverseas.com
+                </a>
+              </div>
+            </div>
           </div>
         </div>
 

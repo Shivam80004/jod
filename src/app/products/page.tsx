@@ -27,7 +27,7 @@ export default function ProductsPage() {
       {/* Products */}
       <section className="py-9 md:py-24 bg-cream-matte">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <ProductFilter activeFilter={activeFilter} onFilterChange={setActiveFilter} />
+          {/* <ProductFilter activeFilter={activeFilter} onFilterChange={setActiveFilter} /> */}
           <ProductGrid products={filteredProducts} />
         </div>
       </section>

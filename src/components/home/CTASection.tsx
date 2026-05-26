@@ -5,10 +5,10 @@ export function CTASection() {
   return (
     <section className="py-9 md:py-24 bg-gradient-to-br from-emerald-dark via-emerald-dark mdto-gold-liquid/20 to-emerald-dark/90">
       <div className="max-w-4xl mx-auto px-4 md:px-6 text-center">
-        <h2 className="font-display text-white text-3xl md:text-5xl font-bold text-cream mb-4">
+        <h2 className="font-display text-white text-2xl md:text-5xl font-bold text-cream mb-4">
           Ready to Source Premium Corn Products?
         </h2>
-        <p className="text-cream/80 text-lg text-white mb-10 max-w-2xl mx-auto">
+        <p className="text-cream/80 text-sm text-white mb-10 max-w-2xl mx-auto">
           Let's discuss your requirements. Our team is ready to provide competitive quotes and reliable supply.
         </p>
 

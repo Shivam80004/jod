@@ -174,7 +174,7 @@ export function ProductsOverview() {
                         </p>
 
                         {/* Spec badges grid - highly modern and informative */}
-                        <div className="mb-6 pt-5 border-t border-gold-liquid/10 grid grid-cols-2 gap-3">
+                        {/* <div className="mb-6 pt-5 border-t border-gold-liquid/10 grid grid-cols-2 gap-3">
                           {product.specifications.slice(0, 2).map((spec, idx) => (
                             <div key={idx} className="bg-cream-matte/60 rounded-xl p-2.5 border border-gold-liquid/5 hover:border-gold-liquid/10 transition-colors">
                               <p className="text-[10px] text-silver-muted font-bold uppercase tracking-widest">
@@ -185,7 +185,7 @@ export function ProductsOverview() {
                               </p>
                             </div>
                           ))}
-                        </div>
+                        </div> */}
 
                         {/* Card Footer Interaction */}
                         <div className="pt-4 border-t border-gold-liquid/10 flex items-center justify-between">

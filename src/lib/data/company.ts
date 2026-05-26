@@ -28,13 +28,14 @@ export const processSteps: ProcessStep[] = [
 ]
 
 export const timeline: TimelineEntry[] = [
-  { year: '2012', event: 'JOD Overseas founded in Indore with focus on corn product export' },
-  { year: '2014', event: 'First international shipment to Southeast Asia — Vietnam' },
-  { year: '2016', event: 'HACCP and FSSAI certification achieved' },
-  { year: '2018', event: 'Expanded product range to 5 corn fractions' },
-  { year: '2020', event: 'FSSC 22000 + Halal + Kosher certifications' },
-  { year: '2022', event: 'Crossed 10,000 MT annual export milestone' },
-  { year: '2024', event: '25+ countries served across 5 continents' },
+  { year: '2002', event: 'Established Raj Agro as a small-scale agriculture trade shop, serving local farmers and communities' },
+  { year: '2008', event: 'Expanded operations across Madhya Pradesh, building strong supplier networks and agricultural expertise' },
+  // { year: '2015', event: 'Achieved HACCP and FSSAI certification, establishing quality processing infrastructure' },
+  { year: '2018', event: 'Expanded product range to include yellow corn, chickpea, soybean and serving accros india.' },
+  // { year: '2020', event: 'Obtained FSSC 22000 + Halal + Kosher certifications, preparing for global market entry' },
+  { year: '2023', event: 'JOD Overseas established and launched globally' },
+  { year: '2024', event: 'Established corporate office in Dharampuri, scaled production and logistics capabilities worldwide' },
+  { year: '2026', event: 'Working as a trusted global partner, delivering premium agricultural commodities to the world' },
 ]
 
 export const teamMembers: TeamMember[] = [

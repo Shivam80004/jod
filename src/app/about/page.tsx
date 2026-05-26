@@ -14,7 +14,7 @@ export default function AboutPage() {
             About JOD Overseas
           </h1>
           <p className="text-lg text-cream-matte/80">
-            12+ years of expertise in global corn products
+            Leading exporter of premium yellow corn, maize and chickpea from India
           </p>
         </div>
       </section>
@@ -28,7 +28,7 @@ export default function AboutPage() {
           </h2>
           <div className="prose prose-custom max-w-none">
             <p className="text-lg text-ebony mb-6 leading-relaxed">
-              JOD Overseas has a vision to connect Indian farmers and manufacturers with global markets by offering premium, consistently high-quality corn and maize products. What started as a small export operation has grown into a trusted partner for food and feed manufacturers across five continents.
+              JOD Overseas has a vision to connect Indian farmers and manufacturers with global markets by offering premium, consistently high-quality corn and maize products. What started as a small export operation has grown into a trusted partner for food and feed manufacturers.
             </p>
             <p className="text-lg text-ebony mb-6 leading-relaxed">
               Our journey has been defined by unwavering commitment to quality, reliability, and customer satisfaction. We don't just export products; we build lasting partnerships.
@@ -57,6 +57,31 @@ export default function AboutPage() {
         </div>
       </section>
 
+
+      {/* Timeline */}
+      <section className="py-9 md:py-14 bg-cream-matte">
+        <div className="max-w-4xl mx-auto px-4 md:px-6">
+          <SectionLabel>Our Journey</SectionLabel>
+          <h2 className="font-display text-4xl font-bold text-ebony mt-3 mb-12">
+            Key Milestones
+          </h2>
+          <div className="space-y-6">
+            {timeline.map((entry, idx) => (
+              <div key={idx} className="flex gap-6 md:gap-12 pb-6 border-b border-silver-muted/30 last:border-0">
+                <div className="flex-shrink-0">
+                  <div className="w-20 h-20 rounded-full bg-gold-liquid/10 flex items-center justify-center">
+                    <span className="font-display text-2xl font-bold text-amber">{entry.year}</span>
+                  </div>
+                </div>
+                <div className="flex items-center">
+                  <p className="text-lg text-ebony font-medium">{entry.event}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* How We Do - Processing Section */}
       <section className="relative py-12 md:py-32 overflow-hidden bg-emerald-dark">
         {/* Parallax Background */}
@@ -80,6 +105,9 @@ export default function AboutPage() {
           <div className="absolute -top-48 right-1/4 w-[400px] h-[400px] bg-gold-liquid/5 rounded-full blur-[100px]" />
         </div>
 
+
+
+
         {/* Content */}
         <div className="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
           <div className="mb-16 text-center">
@@ -93,6 +121,8 @@ export default function AboutPage() {
               State-of-the-art processing technology ensures every batch achieves premium, uniform quality
             </p>
           </div>
+
+
 
           {/* Glassmorphic Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -184,30 +214,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* Timeline */}
-      {/* <section className="py-9 md:py-24 bg-cream-matte">
-        <div className="max-w-4xl mx-auto px-4 md:px-6">
-          <SectionLabel>Our Journey</SectionLabel>
-          <h2 className="font-display text-4xl font-bold text-ebony mt-3 mb-12">
-            Key Milestones
-          </h2>
-          <div className="space-y-6">
-            {timeline.map((entry, idx) => (
-              <div key={idx} className="flex gap-6 md:gap-12 pb-6 border-b border-silver-muted/30 last:border-0">
-                <div className="flex-shrink-0">
-                  <div className="w-20 h-20 rounded-full bg-gold-liquid/10 flex items-center justify-center">
-                    <span className="font-display text-2xl font-bold text-amber">{entry.year}</span>
-                  </div>
-                </div>
-                <div className="flex items-center">
-                  <p className="text-lg text-ebony font-medium">{entry.event}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section> */}
 
       {/* Team */}
       <section className="py-9 md:py-24 bg-cream-matte-matte/95">

@@ -1,4 +1,4 @@
-export type ProductCategory = 'all' | 'corn' | 'wheat' | 'soybean' | 'cotton' | 'chana'
+export type ProductCategory = 'all' | 'corn' | 'wheat' | 'soybean' | 'cotton' | 'chana' | 'cheakpea'
 
 export interface PackagingOption {
   size: string
