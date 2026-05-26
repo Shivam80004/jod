@@ -1,66 +1,163 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useRef, useLayoutEffect } from 'react'
+import { usePathname } from 'next/navigation'
 import Link from 'next/link'
+import Image from 'next/image'
 import { Button } from '@/components/ui/Button'
 import { Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils/cn'
+import { gsap } from '@/lib/gsap/gsapConfig'
 
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/products', label: 'Products' },
-  { href: '/quality', label: 'Quality' },
-  { href: '/export-markets', label: 'Export Markets' },
   { href: '/contact', label: 'Contact' },
 ]
 
 export function Header() {
-  const [isScrolled, setIsScrolled] = useState(false)
+  const pathname = usePathname()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const mobileMenuRef = useRef<HTMLDivElement>(null)
+  const mobileLinksRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 60)
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/'
+    return pathname.startsWith(href)
+  }
+
+  // Mobile menu animation
+  useLayoutEffect(() => {
+    if (!mobileMenuRef.current || !mobileLinksRef.current) return
+
+    const ctx = gsap.context(() => {
+      if (isMobileMenuOpen) {
+        // Menu open animation
+        gsap.to(mobileMenuRef.current, {
+          opacity: 1,
+          pointerEvents: 'auto',
+          duration: 0.3,
+          ease: 'power2.out',
+        })
+
+        // Hamburger rotate
+        if (menuButtonRef.current) {
+          gsap.to(menuButtonRef.current, {
+            rotate: 90,
+            duration: 0.3,
+            ease: 'power2.out',
+          })
+        }
+
+        // Links stagger animation
+        const links = mobileLinksRef.current?.querySelectorAll('a, button')
+        if (links) {
+          gsap.from(links, {
+            y: -20,
+            opacity: 0,
+            stagger: 0.08,
+            duration: 0.4,
+            ease: 'power2.out',
+          })
+        }
+      } else {
+        // Menu close animation
+        gsap.to(mobileMenuRef.current, {
+          opacity: 0,
+          pointerEvents: 'none',
+          duration: 0.2,
+          ease: 'power2.in',
+        })
+
+        if (menuButtonRef.current) {
+          gsap.to(menuButtonRef.current, {
+            rotate: 0,
+            duration: 0.3,
+            ease: 'power2.out',
+          })
+        }
+      }
+    })
+
+    return () => ctx.revert()
+  }, [isMobileMenuOpen])
+
+  // Desktop nav link hover animation
+  const handleLinkHover = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const underline = e.currentTarget.querySelector('.nav-underline') as HTMLElement
+    if (underline) {
+      gsap.to(underline, {
+        width: '100%',
+        duration: 0.3,
+        ease: 'power2.out',
+      })
     }
+  }
 
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  const handleLinkLeave = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const underline = e.currentTarget.querySelector('.nav-underline') as HTMLElement
+    if (underline) {
+      gsap.to(underline, {
+        width: '0%',
+        duration: 0.3,
+        ease: 'power2.out',
+      })
+    }
+  }
 
   return (
     <>
-      <header
-        className='fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white'
-      >
-        <nav className="max-w-7xl mx-auto px-4 md:px-6 py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="font-display text-2xl font-bold text-ebony">JOD</div>
-            <div className="text-xs font-semibold text-gold-liquid tracking-widest hidden sm:block">OVERSEAS</div>
+      <header className="fixed bg-white rounded-xl md:max-w-[84%]  max-w-[93%] shadow-2xl mx-auto top-6 left-0 right-0 z-40  border-b border-gold-liquid/10">
+        <nav className="max-w-7xl mx-auto px-4 md:px-6 py-3 md:py-4 flex items-center justify-between">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="relative w-16 h-10 md:w-40 md:h-16">
+              <Image
+                src="/jod-logo-1.png"
+                alt="JOD Overseas"
+                fill
+                className="object-contain drop-shadow-md"
+                priority
+              />
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-ebony hover:text-gold-liquid transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
+          <div className="hidden md:flex items-center gap-8 lg:gap-12">
+            {navLinks.map((link) => {
+              const active = isActive(link.href)
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={cn('relative text-base font-medium group transition-colors', active ? 'text-gold-liquid' : 'text-ebony')}
+                  onMouseEnter={handleLinkHover}
+                  onMouseLeave={handleLinkLeave}
+                >
+                  {link.label}
+                  <span
+                    className="nav-underline absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-gold-liquid to-gold-light rounded-full"
+                    style={{ width: active ? '100%' : '0%' }}
+                  />
+                </Link>
+              )
+            })}
           </div>
 
-          <div className="hidden md:block">
-            <Button size="md" variant="primary">
-              Get a Quote
-            </Button>
+          <div className="hidden md:flex items-center gap-4">
+            <Link href="/contact">
+              <Button size="md" variant="primary" className="hover:shadow-lg transition-all duration-300">
+                Get a Quote
+              </Button>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2"
+            ref={menuButtonRef}
+            className="md:hidden p-2 hover:bg-gold-liquid/10 rounded-lg transition-colors duration-300"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -74,27 +171,45 @@ export function Header() {
       </header>
 
       {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div className="fixed inset-0 top-16 bg-emerald-dark/95 z-30 md:hidden">
-          <div className="flex flex-col gap-4 p-6">
-            {navLinks.map((link) => (
+      <div
+        ref={mobileMenuRef}
+        className={cn(
+          'fixed inset-0 top-0 pt-24 bg-gradient-to-b from-emerald-dark to-emerald-dark/95 z-30 md:hidden',
+          isMobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        )}
+      >
+        <div
+          ref={mobileLinksRef}
+          className="flex flex-col gap-1 max-w-[93%] mx-auto overflow-y-auto max-h-[calc(100vh-68px)]"
+        >
+          {navLinks.map((link) => {
+            const active = isActive(link.href)
+            return (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-lg font-medium text-cream-matte hover:text-gold-liquid transition-colors"
+                className={cn(
+                  'group relative px-4 py-3 text-lg font-medium text-center transition-colors duration-300 rounded-lg',
+                  active
+                    ? 'bg-gold-liquid text-white'
+                    : 'bg-cream-matte text-emerald-dark hover:text-gold-liquid hover:bg-gold-liquid/10'
+                )}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                {link.label}
+                <span className="relative z-10">{link.label}</span>
               </Link>
-            ))}
-            <div className="pt-4 border-t border-emerald-dark-light">
-              <Button size="md" variant="secondary" className="w-full">
+            )
+          })}
+
+          <div className="pt-6 mt-4 border-t border-emerald-dark/50">
+            <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>
+              <Button size="lg" variant="primary" className="w-full transition-all duration-300">
                 Get a Quote
               </Button>
-            </div>
+            </Link>
           </div>
         </div>
-      )}
+      </div>
     </>
   )
 }

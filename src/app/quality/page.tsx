@@ -19,7 +19,7 @@ export default function QualityPage() {
       </section>
 
       {/* Certifications */}
-      <section className="py-16 md:py-24 bg-cream-matte">
+      <section className="py-9 md:py-24 bg-cream-matte">
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <SectionLabel>Our Certifications</SectionLabel>
           <h2 className="font-display text-4xl font-bold text-ebony mt-3 mb-12">
@@ -34,7 +34,7 @@ export default function QualityPage() {
       </section>
 
       {/* Testing Process */}
-      <section className="py-16 md:py-24 bg-cream-matte-matte/95">
+      <section className="py-9 md:py-24 bg-cream-matte-matte/95">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
           <SectionLabel>Quality Control Process</SectionLabel>
           <h2 className="font-display text-4xl font-bold text-ebony mt-3 mb-12">
@@ -77,7 +77,7 @@ export default function QualityPage() {
       </section>
 
       {/* Standards */}
-      <section className="py-16 md:py-24 bg-cream-matte">
+      <section className="py-9 md:py-24 bg-cream-matte">
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <SectionLabel>International Standards</SectionLabel>
           <h2 className="font-display text-4xl font-bold text-ebony mt-3 mb-12">

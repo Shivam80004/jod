@@ -3,13 +3,17 @@
 import { cn } from '@/lib/utils/cn'
 
 interface ProductFilterProps {
-  activeFilter: 'all' | 'food-grade'
-  onFilterChange: (filter: 'all' | 'food-grade') => void
+  activeFilter: 'all' | 'corn' | 'wheat' | 'soybean' | 'cotton' | 'chana'
+  onFilterChange: (filter: 'all' | 'corn' | 'wheat' | 'soybean' | 'cotton' | 'chana') => void
 }
 
 const filters = [
   { value: 'all', label: 'All Products' },
-  { value: 'food-grade', label: 'Premium Commodities' },
+  { value: 'corn', label: 'Corn' },
+  // { value: 'wheat', label: 'Wheat' },
+  // { value: 'soybean', label: 'Soybean' },
+  { value: 'cotton', label: 'Cotton' },
+  // { value: 'chana', label: 'Chickpea' },
 ]
 
 export function ProductFilter({ activeFilter, onFilterChange }: ProductFilterProps) {

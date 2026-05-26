@@ -5,13 +5,22 @@ import { gsap } from '@/lib/gsap/gsapConfig'
 import { cn } from '@/lib/utils/cn'
 
 interface SplitTextProps {
-  children: string
+  children: React.ReactNode
   className?: string
   onReady?: () => void
 }
 
 export function SplitText({ children, className, onReady }: SplitTextProps) {
   const containerRef = useRef<HTMLDivElement>(null)
+
+  // If children is not a string, render it directly without splitting
+  if (typeof children !== 'string') {
+    return (
+      <div ref={containerRef} className={cn('', className)}>
+        {children}
+      </div>
+    )
+  }
 
   useEffect(() => {
     if (!containerRef.current) return

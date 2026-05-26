@@ -1,4 +1,13 @@
-export type ProductCategory = 'food-grade' | 'feed-grade'
+export type ProductCategory = 'all' | 'corn' | 'wheat' | 'soybean' | 'cotton' | 'chana'
+
+export interface PackagingOption {
+  size: string
+  unit: string
+  description: string
+  moq: string
+  benefits: string[]
+  icon?: string
+}
 
 export interface Product {
   slug: string
@@ -6,10 +15,11 @@ export interface Product {
   shortName: string
   category: ProductCategory
   tagline: string
+  overview: string
   description: string
   uses: string[]
   specifications: { label: string; value: string }[]
-  packagingOptions: string[]
+  packagingOptions: PackagingOption[]
   image: string
   heroImage: string
 }

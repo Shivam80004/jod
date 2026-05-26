@@ -82,3 +82,26 @@ a {
 ::-webkit-scrollbar-thumb {
   @apply bg-gold-liquid rounded-full hover:bg-gold-light;
 }
+
+/* Swiper custom bullet and navigation overrides */
+.swiper-pagination-custom .swiper-pagination-bullet {
+  background: #ca9b00 !important;
+  opacity: 0.3 !important;
+  width: 10px !important;
+  height: 10px !important;
+  margin: 0 5px !important;
+  transition: all 0.3s ease !important;
+  border-radius: 9999px !important;
+}
+
+.swiper-pagination-custom .swiper-pagination-bullet-active {
+  opacity: 1 !important;
+  width: 24px !important;
+  background: #ca9b00 !important;
+}
+
+.swiper-button-prev-custom:disabled,
+.swiper-button-next-custom:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}

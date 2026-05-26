@@ -18,7 +18,7 @@ export default function ExportMarketsPage() {
       </section>
 
       {/* Market Regions */}
-      <section className="py-16 md:py-24 bg-cream-matte">
+      <section className="py-9 md:py-24 bg-cream-matte">
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <SectionLabel>Our Presence</SectionLabel>
           <h2 className="font-display text-4xl font-bold text-ebony mt-3 mb-12">
@@ -70,7 +70,7 @@ export default function ExportMarketsPage() {
       </section>
 
       {/* Logistics */}
-      <section className="py-16 md:py-24 bg-cream-matte-matte/95">
+      <section className="py-9 md:py-24 bg-cream-matte-matte/95">
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <SectionLabel>Export Logistics</SectionLabel>
           <h2 className="font-display text-4xl font-bold text-ebony mt-3 mb-12">
@@ -115,7 +115,7 @@ export default function ExportMarketsPage() {
       </section>
 
       {/* Supply Chain */}
-      <section className="py-16 md:py-24 bg-cream-matte">
+      <section className="py-9 md:py-24 bg-cream-matte">
         <div className="max-w-4xl mx-auto px-4 md:px-6 text-center">
           <SectionLabel>Our Promise</SectionLabel>
           <h2 className="font-display text-4xl font-bold text-ebony mt-3 mb-8">

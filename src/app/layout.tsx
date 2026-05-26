@@ -4,6 +4,7 @@ import './globals.css'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { GrainOverlay } from '@/components/ui/GrainOverlay'
+import { LenisScroll } from '@/components/layout/LenisScroll'
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={manrope.variable}>
       <body className="bg-cream-matte text-ebony font-manrope antialiased">
+        <LenisScroll />
         <GrainOverlay />
         <Header />
         <main className="relative z-0">{children}</main>

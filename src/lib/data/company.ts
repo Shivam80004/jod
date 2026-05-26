@@ -28,7 +28,7 @@ export const processSteps: ProcessStep[] = [
 ]
 
 export const timeline: TimelineEntry[] = [
-  { year: '2012', event: 'JOD Overseas founded in Mumbai with focus on corn product export' },
+  { year: '2012', event: 'JOD Overseas founded in Indore with focus on corn product export' },
   { year: '2014', event: 'First international shipment to Southeast Asia — Vietnam' },
   { year: '2016', event: 'HACCP and FSSAI certification achieved' },
   { year: '2018', event: 'Expanded product range to 5 corn fractions' },
@@ -39,21 +39,15 @@ export const timeline: TimelineEntry[] = [
 
 export const teamMembers: TeamMember[] = [
   {
-    name: 'Rajesh Kumar',
+    name: 'Rajkamal Gupta',
     title: 'Founder & CEO',
-    bio: 'With 15+ years in agro-export, Rajesh built JOD Overseas on trust, quality, and innovation.',
-    image: '/images/team/rajesh.jpg',
+    bio: 'With 25+ years in agro industries, built JOD Overseas on trust, quality and innovation.',
+    image: '/images/per-2.png',
   },
   {
-    name: 'Priya Sharma',
-    title: 'Director, Quality & Compliance',
+    name: 'Aishwary Gupta',
+    title: 'Co-Founder & Managing Director',
     bio: 'Expert in food safety standards and international certifications. Ensures zero-defect operations.',
-    image: '/images/team/priya.jpg',
-  },
-  {
-    name: 'Amit Patel',
-    title: 'Head of Export & Logistics',
-    bio: 'Manages global supply chain with precision. 10+ years coordinating cross-border shipments.',
-    image: '/images/team/amit.jpg',
+    image: '/images/per-1.png',
   },
 ]

@@ -17,7 +17,7 @@ export function Button({
     'font-sans font-semibold transition-all duration-300 inline-flex items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-liquid focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed'
 
   const variants = {
-    primary: 'bg-gold-liquid text-cream-matte hover:bg-gold-light active:scale-95',
+    primary: 'bg-gold-liquid text-cream-matte hover:bg-gold active:scale-95',
     secondary: 'bg-emerald-dark text-cream-matte hover:bg-emerald-dark/90 active:scale-95',
     outline: 'border-2 border-gold-liquid text-gold-liquid hover:bg-gold-liquid/5',
     ghost: 'text-gold-liquid hover:bg-gold-liquid/10',
@@ -31,7 +31,7 @@ export function Button({
 
   return (
     <button
-      className={cn(baseStyles, variants[variant], sizes[size], className)}
+      className={cn(baseStyles, variants[variant], sizes[size], className, "cursor-pointer")}
       {...props}
     >
       {children}

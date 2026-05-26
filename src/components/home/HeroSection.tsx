@@ -66,19 +66,19 @@ export function HeroSection() {
       <div className="max-w-7xl mx-auto px-4 md:px-6 relative z-10 w-full">
         <div className="max-w-2xl">
 
-          <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-cream-matte mb-6">
-            <SplitText>Premium Corn Products, Global Reach</SplitText>
+          <h1 className="font-display text-3xl md:text-4xl lg:text-6xl font-normal text-cream-matte md:mb-6 mb-3">
+            <SplitText>Your Verified Partner for<span className='font-semibold'> Premium Corn Products </span>exporter</SplitText>
           </h1>
 
-          <div ref={subtitleRef} className="mb-10">
-            <p className="text-lg md:text-xl text-cream-matte/90 leading-relaxed">
-              FSSC 22000 certified corn and maize products exported to 25+ countries.
+          <div ref={subtitleRef} className="md:mb-10 mb-6">
+            <p className="text-sm md:text-xl text-cream-matte/90 leading-relaxed">
+              IEC registered corn and maize products exporter.
               Trusted by food and feed manufacturers worldwide.
             </p>
           </div>
 
           {/* Trust badges */}
-          <div className="mb-10 flex flex-col sm:flex-row gap-6 text-sm text-gold-light">
+          {/* <div className="mb-10 flex flex-col sm:flex-row gap-6 text-sm text-gold-light">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 bg-gold-liquid rounded-full flex-shrink-0" />
               <span>FSSC 22000 Certified</span>
@@ -91,16 +91,16 @@ export function HeroSection() {
               <span className="w-2 h-2 bg-gold-liquid rounded-full flex-shrink-0" />
               <span>12+ Years Experience</span>
             </div>
-          </div>
+          </div> */}
 
           <div ref={ctaRef} className="flex flex-col sm:flex-row gap-4">
             <Link href="/contact">
-              <Button size="lg" variant="primary">
+              <Button size="md" variant="primary">
                 Get a Quote
               </Button>
             </Link>
             <Link href="/products">
-              <Button size="lg" variant="outline">
+              <Button size="md" variant="outline">
                 Explore Products
               </Button>
             </Link>
