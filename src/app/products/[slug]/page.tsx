@@ -1,3 +1,4 @@
+import { Metadata } from 'next'
 import { products } from '@/lib/data/products'
 import { Button } from '@/components/ui/Button'
 import Link from 'next/link'
@@ -8,8 +9,27 @@ export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }))
 }
 
-export const metadata = {
-  title: 'Product Details | JOD Overseas',
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const product = products.find((p) => p.slug === slug)
+
+  if (!product) {
+    return {
+      title: 'Product Not Found | JOD Overseas',
+      description: 'The product you are looking for does not exist.',
+    }
+  }
+
+  return {
+    title: `${product.name} Export from India | Premium Grade | JOD Overseas`,
+    description: `Premium ${product.name} sourced from verified Indian farms. Export-quality ${product.shortName} for food and feed. FSSC 22000 certified. Bulk supplier to 45+ countries.`,
+    keywords: `${product.shortName} export from India, ${product.shortName} supplier, bulk ${product.shortName}, food-grade ${product.shortName}, ${product.category} supplier`,
+    openGraph: {
+      title: `${product.name} | Premium Agricultural Commodity Exporter`,
+      description: `High-quality ${product.name} export from India. Premium bulk supplier to global markets.`,
+      images: [{ url: product.image || '/jod-logo-1.png' }],
+    },
+  }
 }
 
 interface ProductDetailPageProps {
@@ -37,8 +57,70 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
     )
   }
 
+  // Product schema for rich snippets
+  const productSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    description: product.description,
+    brand: {
+      '@type': 'Brand',
+      name: 'JOD Overseas',
+    },
+    manufacturer: {
+      '@type': 'Organization',
+      name: 'JOD Overseas',
+      url: 'https://jodoverseas.com',
+    },
+    image: product.heroImage,
+    offers: {
+      '@type': 'AggregateOffer',
+      availability: 'https://schema.org/InStock',
+      priceCurrency: 'USD',
+      priceRange: 'Contact for pricing',
+      seller: {
+        '@type': 'Organization',
+        name: 'JOD Overseas',
+      },
+    },
+  }
+
+  // Breadcrumb schema
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://jodoverseas.com',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Products',
+        item: 'https://jodoverseas.com/products',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: product.name,
+        item: `https://jodoverseas.com/products/${product.slug}`,
+      },
+    ],
+  }
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-emerald-dark via-emerald-dark to-emerald-dark/80 py-12 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6">

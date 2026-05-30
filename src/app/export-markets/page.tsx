@@ -1,6 +1,18 @@
+import { Metadata } from 'next'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import { marketRegions } from '@/lib/data/markets'
 import { Globe, Anchor, Container } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'Global Export Markets | JOD Overseas',
+  description: 'JOD Overseas exports agricultural commodities to 45+ countries across Southeast Asia, Middle East, East Africa, South Asia, and Europe. Global grain supplier.',
+  keywords: 'commodity export, international grain markets, export to Asia, export to Middle East, export to Africa, global agricultural supplier',
+  openGraph: {
+    title: 'Global Export Markets & Reach | JOD Overseas',
+    description: 'Exporting premium agricultural commodities to 45+ countries worldwide. Southeast Asia, Middle East, Africa, South Asia, and Europe.',
+    images: [{ url: '/jod-logo-1.png' }],
+  },
+}
 
 export default function ExportMarketsPage() {
   return (

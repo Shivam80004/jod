@@ -1,7 +1,19 @@
 import Image from 'next/image'
+import { Metadata } from 'next'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import { timeline, teamMembers } from '@/lib/data/company'
 import { Zap, Filter, Wind, Sparkles } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'About JOD Overseas | Indian Agricultural Exporter',
+  description: 'JOD Overseas is a trusted Indian agricultural commodities exporter. FSSC 22000 certified supplier of corn, chickpea, wheat, soybean, and cotton. 12+ years in international trade.',
+  keywords: 'Indian agricultural exporter, corn and chickpea supplier, food-grade commodities, FSSC 22000 certified, bulk grain supplier',
+  openGraph: {
+    title: 'About JOD Overseas | Premium Agricultural Supplier',
+    description: 'Trusted exporter of premium agricultural commodities from India to 45+ countries globally.',
+    images: [{ url: '/jod-logo-1.png' }],
+  },
+}
 
 export default function AboutPage() {
   return (

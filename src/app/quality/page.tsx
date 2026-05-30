@@ -1,7 +1,19 @@
+import { Metadata } from 'next'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import { CertBadge } from '@/components/ui/CertBadge'
 import { certifications } from '@/lib/data/company'
 import { CheckCircle } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'Quality & Certifications | JOD Overseas',
+  description: 'JOD Overseas holds FSSC 22000, HACCP, Halal, Kosher, FSSAI, and APEDA certifications. Rigorous testing and food safety standards for agricultural commodities.',
+  keywords: 'food safety certifications, FSSC 22000, HACCP certified, agricultural quality standards, commodity testing, food-grade certification',
+  openGraph: {
+    title: 'Quality Assurance & Certifications | JOD Overseas',
+    description: 'Global food safety certifications and rigorous quality testing for premium agricultural commodities.',
+    images: [{ url: '/jod-logo-1.png' }],
+  },
+}
 
 export default function QualityPage() {
   return (
