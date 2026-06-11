@@ -121,8 +121,8 @@ export default function ContactPage() {
                   <Phone className="w-6 h-6 text-amber flex-shrink-0 mt-1" />
                   <div>
                     <h3 className="font-semibold text-ebony mb-1">Phone</h3>
-                    <a href="tel:+919876543210" className="text-amber hover:text-gold-liquid-warm transition-colors">
-                      +91 98765 43210
+                    <a href="tel:+919630083862" className="text-amber hover:text-gold-liquid-warm transition-colors">
+                      +91 9630083862
                     </a>
                   </div>
                 </div>
@@ -147,7 +147,7 @@ export default function ContactPage() {
                       rel="noopener noreferrer"
                       className="text-amber hover:text-gold-liquid-warm transition-colors"
                     >
-                      +91 98765 43210
+                      +91 9630083862
                     </a>
                   </div>
                 </div>

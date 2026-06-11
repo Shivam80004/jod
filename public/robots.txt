@@ -1,0 +1,16 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api
+Disallow: /.next
+
+User-Agent: Googlebot
+Allow: /
+
+User-Agent: Bingbot
+Allow: /
+
+Crawl-delay: 1
+User-agent: *
+
+Sitemap: https://jodoverseas.com/sitemap.xml
